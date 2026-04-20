@@ -28,7 +28,7 @@ Use this skill when asked to add a new scenario to Signal Lab.
 
 4. **Add to frontend** in `frontend/src/components/ScenarioForm.tsx`:
    ```ts
-   { value: 'your_scenario', label: 'Label', description: 'Short description', color: 'bg-gray-100 border-gray-300 text-gray-800' }
+   { value: 'your_scenario', label: 'Label', description: 'Short description', badge: 'default' }
    ```
 
 5. **Verify**: Run `docker compose up --build`, trigger scenario from UI, check Grafana dashboard for new metric.

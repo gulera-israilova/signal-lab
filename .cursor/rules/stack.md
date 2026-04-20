@@ -22,7 +22,8 @@
 - All backend DTOs must use class-validator decorators
 - All new scenarios must be added to `ScenarioType` enum in both backend and frontend
 - Prisma migrations must be created for every schema change: `npx prisma migrate dev --name <name>`
-- Never hardcode ports — use environment variables
+- Never hardcode ports or URLs in application code — use environment variables
+- Fixed host ports in `docker-compose.yml` are allowed for local development
 
 ## Conventions
 

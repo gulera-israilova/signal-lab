@@ -14,8 +14,12 @@ Runs in terminal:
 ```bash
 docker compose down
 docker compose up --build -d
-docker compose logs -f backend
+docker compose logs --since=30s backend
 ```
+
+Success criteria:
+- Backend logs contain startup message (for example: `Backend running on port ...`)
+- `docker compose ps` shows services in running/healthy state
 
 Use after:
 - Adding new dependencies to package.json

@@ -1,10 +1,10 @@
 # Observability Rules
 
-## Every scenario MUST produce all three signals
+## Signal contract for every scenario
 
-1. **Metric** — increment `scenario_runs_total` with labels `{ scenario, status }`
-2. **Log** — structured log via `AppLogger` with context `'ScenarioService'`
-3. **Error** (if applicable) — `Sentry.captureException(err)` in catch block
+1. **Metric (required)** — increment `scenario_runs_total` with labels `{ scenario, status }`
+2. **Log (required)** — structured log via `AppLogger` with context `'ScenarioService'`
+3. **Error (when there is an actual exception)** — `Sentry.captureException(err)` in catch block
 
 ## Metrics naming
 

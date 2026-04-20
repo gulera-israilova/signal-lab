@@ -15,7 +15,7 @@ This file is the core of Signal Lab's observability. Every time you edit it, fol
 
 2. **Do NOT add try/catch inside scenario methods** — the parent `run()` already handles it and sends to Sentry.
 
-3. **Do NOT call `this.metricsService.increment()` directly** inside scenario methods — the parent handles it.
+3. **Do NOT increment counters directly inside scenario methods** (for example, avoid calling `this.metrics.scenarioRunsTotal.inc(...)`) — the parent handles run-level metrics.
 
 4. **Logging format:**
    ```ts
