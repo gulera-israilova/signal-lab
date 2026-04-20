@@ -1,0 +1,86 @@
+{
+  "version": "1.0",
+  "description": "Orchestrator execution context — tracks progress across sessions for resume",
+  "schema": {
+    "goal": "string — one-sentence outcome of the full PRD",
+    "constraints": "string[] — hard rules from stack.md and PRD",
+    "tasks": "Task[] — atomic subtasks with status",
+    "current_task": "string — task ID in progress",
+    "completed_tasks": "string[] — task IDs that passed verification",
+    "failed_tasks": "string[] — task IDs that failed twice (escalate to large model)"
+  },
+  "task_schema": {
+    "id": "TASK-NN",
+    "type": "infra | backend | frontend | observability | docs",
+    "model": "fast | default",
+    "model_reason": "why this model was chosen",
+    "title": "short title",
+    "input": "what this task needs to start",
+    "output": "what this task produces",
+    "done_when": "verifiable condition",
+    "status": "pending | in_progress | done | failed",
+    "attempts": 0
+  },
+  "example": {
+    "goal": "Add rate_limit scenario that tracks 429 responses in Prometheus and Loki",
+    "constraints": [
+      "Stack locked — no new dependencies without approval",
+      "Every scenario must produce metric + log + optional Sentry error",
+      "Prisma migration required for schema changes"
+    ],
+    "tasks": [
+      {
+        "id": "TASK-01",
+        "type": "backend",
+        "model": "fast",
+        "model_reason": "Boilerplate — adding enum value and switch case",
+        "title": "Add rate_limit to ScenarioType enum",
+        "input": "backend/src/scenario/scenario.dto.ts",
+        "output": "RATE_LIMIT = 'rate_limit' added to ScenarioType",
+        "done_when": "npx tsc --noEmit passes",
+        "status": "done",
+        "attempts": 1
+      },
+      {
+        "id": "TASK-02",
+        "type": "backend",
+        "model": "fast",
+        "model_reason": "Boilerplate — private method with sleep and logger calls",
+        "title": "Implement runRateLimit() in ScenarioService",
+        "input": "TASK-01 done, scenario.service.ts pattern",
+        "output": "runRateLimit() method logs 429 simulation",
+        "done_when": "POST /api/scenarios {scenario: 'rate_limit'} returns {status: 'success'}",
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "id": "TASK-03",
+        "type": "frontend",
+        "model": "fast",
+        "model_reason": "Simple — add one object to SCENARIOS array",
+        "title": "Add rate_limit card to ScenarioForm",
+        "input": "TASK-02 done, frontend/src/components/ScenarioForm.tsx",
+        "output": "rate_limit appears in UI scenario list",
+        "done_when": "Card visible in browser at localhost:3000",
+        "status": "pending",
+        "attempts": 0
+      },
+      {
+        "id": "TASK-04",
+        "type": "observability",
+        "model": "default",
+        "model_reason": "Requires understanding Grafana panel JSON schema",
+        "title": "Add rate_limit panel to Grafana dashboard",
+        "input": "TASK-02 done, infra/grafana/provisioning/dashboard-files/signal-lab.json",
+        "output": "New bargauge panel for scenario='rate_limit' metric",
+        "done_when": "Panel visible in Grafana Signal Lab dashboard after docker compose up",
+        "status": "pending",
+        "attempts": 0
+      }
+    ],
+    "current_task": "TASK-02",
+    "completed_tasks": ["TASK-01"],
+    "failed_tasks": []
+  },
+  "resume_instructions": "To resume: open this file, find current_task, read its input/output/done_when, open a new chat, paste only the relevant code snippets + task description. Do NOT load the entire codebase."
+}

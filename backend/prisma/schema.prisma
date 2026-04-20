@@ -1,0 +1,20 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ScenarioRun {
+  id         String   @id @default(uuid())
+  scenario   String
+  status     String
+  durationMs Int
+  error      String?
+  createdAt  DateTime @default(now())
+
+  @@map("scenario_runs")
+}

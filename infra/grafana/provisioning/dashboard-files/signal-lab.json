@@ -1,0 +1,97 @@
+{
+  "title": "Signal Lab",
+  "uid": "signal-lab",
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Scenario Runs Total",
+      "type": "stat",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "targets": [
+        {
+          "datasource": "Prometheus",
+          "expr": "sum(scenario_runs_total)",
+          "legendFormat": "Total runs"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Runs by Scenario",
+      "type": "bargauge",
+      "gridPos": { "x": 6, "y": 0, "w": 10, "h": 4 },
+      "targets": [
+        {
+          "datasource": "Prometheus",
+          "expr": "scenario_runs_total",
+          "legendFormat": "{{scenario}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Error Rate",
+      "type": "stat",
+      "gridPos": { "x": 16, "y": 0, "w": 4, "h": 4 },
+      "targets": [
+        {
+          "datasource": "Prometheus",
+          "expr": "sum(scenario_runs_total{status=\"error\"})",
+          "legendFormat": "Errors"
+        }
+      ],
+      "options": {
+        "colorMode": "background",
+        "thresholds": {
+          "steps": [
+            { "color": "green", "value": null },
+            { "color": "red", "value": 1 }
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "title": "Scenario Duration (p99)",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "datasource": "Prometheus",
+          "expr": "histogram_quantile(0.99, rate(scenario_duration_seconds_bucket[1m]))",
+          "legendFormat": "p99 {{scenario}}"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Runs per minute",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 4, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "datasource": "Prometheus",
+          "expr": "rate(scenario_runs_total[1m])",
+          "legendFormat": "{{scenario}}"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Application Logs",
+      "type": "logs",
+      "gridPos": { "x": 0, "y": 12, "w": 24, "h": 8 },
+      "targets": [
+        {
+          "datasource": "Loki",
+          "expr": "{app=\"signal-lab\"}",
+          "legendFormat": ""
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 38,
+  "time": { "from": "now-30m", "to": "now" }
+}
